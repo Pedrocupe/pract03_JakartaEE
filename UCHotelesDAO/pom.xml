@@ -22,5 +22,21 @@
       <artifactId>UCHotelesCommon</artifactId>
       <version>${project.version}</version>
     </dependency>
+
+    <!-- Solo para la prueba unitaria del DAO: EclipseLink (JPA) en Java SE -->
+    <dependency>
+      <groupId>org.glassfish.main.extras</groupId>
+      <artifactId>glassfish-embedded-all</artifactId>
+      <version>7.1.1</version>
+      <scope>test</scope>
+    </dependency>
+
+    <!-- Solo para la prueba unitaria del DAO: driver de MySQL (el mismo que en Glassfish) -->
+    <dependency>
+      <groupId>mysql</groupId>
+      <artifactId>mysql-connector-java</artifactId>
+      <version>8.0.30</version>
+      <scope>test</scope>
+    </dependency>
   </dependencies>
 </project>

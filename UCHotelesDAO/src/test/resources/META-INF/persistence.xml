@@ -1,0 +1,30 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<persistence xmlns="https://jakarta.ee/xml/ns/persistence"
+             xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+             xsi:schemaLocation="https://jakarta.ee/xml/ns/persistence
+                                 https://jakarta.ee/xml/ns/persistence/persistence_3_0.xsd" version="3.0">
+
+	<!-- Unidad de persistencia SOLO para las pruebas: se usa desde Java SE (sin Glassfish) -->
+	<persistence-unit name="uchotelesTestPU" transaction-type="RESOURCE_LOCAL">
+		<provider>org.eclipse.persistence.jpa.PersistenceProvider</provider>
+
+		<!-- Las clases estan anotadas pero estan en otro jar (UCHotelesCommon), por eso se indican -->
+		<class>es.unican.ps.uchoteles.dominio.Hotel</class>
+		<class>es.unican.ps.uchoteles.dominio.Habitacion</class>
+		<class>es.unican.ps.uchoteles.dominio.Reserva</class>
+		<class>es.unican.ps.uchoteles.dominio.ReservaTipoHabitacion</class>
+		<class>es.unican.ps.uchoteles.dominio.DatosCliente</class>
+		<exclude-unlisted-classes>true</exclude-unlisted-classes>
+
+		<properties>
+			<property name="jakarta.persistence.jdbc.driver" value="com.mysql.cj.jdbc.Driver"/>
+			<property name="jakarta.persistence.jdbc.url"
+			          value="jdbc:mysql://localhost:3306/uchoteles_test?useSSL=false&amp;allowPublicKeyRetrieval=true&amp;serverTimezone=UTC"/>
+			<property name="jakarta.persistence.jdbc.user" value="uchoteles"/>
+			<property name="jakarta.persistence.jdbc.password" value="uchoteles"/>
+			<!-- Las tablas se borran y se vuelven a crear al empezar, para partir siempre de una base vacia -->
+			<property name="eclipselink.ddl-generation" value="drop-and-create-tables"/>
+		</properties>
+	</persistence-unit>
+
+</persistence>
