@@ -11,9 +11,9 @@ import jakarta.persistence.PersistenceException;
 @Stateless
 public class DAOClienteBean implements DAOCliente {
 
+	@PersistenceContext(unitName = "uchotelesPU")
 	private EntityManager em;
 
-	@PersistenceContext(unitName = "uchotelesPU")
 	public void setEntityManager(EntityManager em) {
 		this.em = em;
 	}

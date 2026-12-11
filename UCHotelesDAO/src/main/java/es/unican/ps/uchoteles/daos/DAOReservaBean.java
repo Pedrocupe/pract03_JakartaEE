@@ -15,9 +15,9 @@ import jakarta.persistence.Query;
 @Stateless
 public class DAOReservaBean implements DAOReserva {
 
+	@PersistenceContext(unitName = "uchotelesPU")
 	private EntityManager em;
 
-	@PersistenceContext(unitName = "uchotelesPU")
 	public void setEntityManager(EntityManager em) {
 		this.em = em;
 	}
