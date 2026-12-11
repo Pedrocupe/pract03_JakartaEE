@@ -10,7 +10,7 @@
     <version>1.0-SNAPSHOT</version>
   </parent>
 
-  <!-- Modulo EAR: empaqueta Common y Business en un unico fichero desplegable en Glassfish -->
+  <!-- Modulo EAR: empaqueta Common, Business, DAO y Web en un unico fichero desplegable en Glassfish -->
   <artifactId>UCHotelesEAR</artifactId>
   <packaging>ear</packaging>
   <name>UCHotelesEAR</name>
@@ -31,6 +31,12 @@
       <groupId>es.unican.ps</groupId>
       <artifactId>UCHotelesDAO</artifactId>
       <version>${project.version}</version>
+    </dependency>
+    <dependency>
+      <groupId>es.unican.ps</groupId>
+      <artifactId>UCHotelesWeb</artifactId>
+      <version>${project.version}</version>
+      <type>war</type>
     </dependency>
   </dependencies>
 
@@ -62,6 +68,15 @@
               <artifactId>UCHotelesDAO</artifactId>
               <bundleDir>/</bundleDir>
             </jarModule>
+            <!-- Modulo web (paginas JSF): se accede en http://localhost:8080/uchoteles -->
+            <webModule>
+              <groupId>es.unican.ps</groupId>
+              <artifactId>UCHotelesWeb</artifactId>
+              <contextRoot>/uchoteles</contextRoot>
+              <bundleDir>/</bundleDir>
+              <!-- Sin application.xml, Glassfish usa el nombre del archivo como ruta de la web: /uchoteles -->
+              <bundleFileName>uchoteles.war</bundleFileName>
+            </webModule>
           </modules>
         </configuration>
       </plugin>

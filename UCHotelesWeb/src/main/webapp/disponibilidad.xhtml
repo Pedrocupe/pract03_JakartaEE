@@ -1,0 +1,55 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN"
+"http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml"
+      xmlns:h="jakarta.faces.html"
+      xmlns:f="jakarta.faces.core"
+      xmlns:ui="jakarta.faces.facelets">
+<ui:composition template="/WEB-INF/templates/layout.xhtml">
+  <ui:define name="titulo">Disponibilidad</ui:define>
+  <ui:define name="contenido">
+    <h:panelGrid columns="2">
+      <h:outputLabel value="Hotel: " />
+      <h:outputText id="hotel" value="#{reservaBean.hotelSeleccionado.nombre}" />
+      <h:outputLabel value="Entrada: " />
+      <h:outputText value="#{reservaBean.entrada}" />
+      <h:outputLabel value="Salida: " />
+      <h:outputText value="#{reservaBean.salida}" />
+    </h:panelGrid>
+    <br />
+    <h:form id="formDisponibilidad">
+      <h:dataTable id="tabla" value="#{reservaBean.lineas}" var="linea" border="1" cellpadding="4">
+        <h:column>
+          <f:facet name="header">
+            <h:outputText value="Tipo de habitación" />
+          </f:facet>
+          <h:outputText value="#{linea.habitacion.tipo}" />
+        </h:column>
+        <h:column>
+          <f:facet name="header">
+            <h:outputText value="Libres" />
+          </f:facet>
+          <h:outputText value="#{linea.libres}" />
+        </h:column>
+        <h:column>
+          <f:facet name="header">
+            <h:outputText value="Precio por noche (€)" />
+          </f:facet>
+          <h:outputText value="#{linea.habitacion.precioPorNoche}" />
+        </h:column>
+        <h:column>
+          <f:facet name="header">
+            <h:outputText value="Habitaciones deseadas" />
+          </f:facet>
+          <h:inputText id="num" value="#{linea.numHabitaciones}" size="3">
+            <f:validateLongRange minimum="0" />
+          </h:inputText>
+        </h:column>
+      </h:dataTable>
+      <br />
+      <h:commandButton id="reservar" value="Reservar" action="#{reservaBean.reservar}" />
+      <h:button value="Volver" outcome="buscar.xhtml" />
+    </h:form>
+  </ui:define>
+</ui:composition>
+</html>

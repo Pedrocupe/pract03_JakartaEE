@@ -1,0 +1,60 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN"
+"http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml"
+      xmlns:h="jakarta.faces.html"
+      xmlns:f="jakarta.faces.core"
+      xmlns:ui="jakarta.faces.facelets">
+<ui:composition template="/WEB-INF/templates/layout.xhtml">
+  <ui:define name="titulo">Buscar hotel</ui:define>
+  <ui:define name="contenido">
+    <h:form id="formBusqueda">
+      <h:panelGrid columns="3">
+        <h:outputLabel value="Nombre del hotel: " />
+        <h:inputText id="nombre" value="#{reservaBean.nombre}" />
+        <h:commandButton id="botonNombre" value="Buscar por nombre"
+                         action="#{reservaBean.buscarPorNombre}" />
+        <h:outputLabel value="Localidad: " />
+        <h:inputText id="localidad" value="#{reservaBean.localidad}" />
+        <h:commandButton id="botonLocalidad" value="Buscar por localidad"
+                         action="#{reservaBean.buscarPorLocalidad}" />
+      </h:panelGrid>
+    </h:form>
+
+    <h:form id="formHoteles" rendered="#{not empty reservaBean.hoteles}">
+      <h2>Hoteles encontrados</h2>
+      <h:panelGrid columns="2">
+        <h:outputLabel value="Fecha de entrada (aaaa-mm-dd): " />
+        <h:inputText id="entrada" value="#{reservaBean.fechaEntrada}" />
+        <h:outputLabel value="Fecha de salida (aaaa-mm-dd): " />
+        <h:inputText id="salida" value="#{reservaBean.fechaSalida}" />
+      </h:panelGrid>
+      <br />
+      <h:dataTable id="tabla" value="#{reservaBean.hoteles}" var="hotel" border="1" cellpadding="4">
+        <h:column>
+          <f:facet name="header">
+            <h:outputText value="Nombre" />
+          </f:facet>
+          <h:outputText value="#{hotel.nombre}" />
+        </h:column>
+        <h:column>
+          <f:facet name="header">
+            <h:outputText value="Categoría" />
+          </f:facet>
+          <h:outputText value="#{hotel.categoria}" />
+        </h:column>
+        <h:column>
+          <f:facet name="header">
+            <h:outputText value="Dirección" />
+          </f:facet>
+          <h:outputText value="#{hotel.direccion}" />
+        </h:column>
+        <h:column>
+          <h:commandButton id="consultar" value="Consultar disponibilidad"
+                           action="#{reservaBean.consultarDisponibilidad(hotel)}" />
+        </h:column>
+      </h:dataTable>
+    </h:form>
+  </ui:define>
+</ui:composition>
+</html>

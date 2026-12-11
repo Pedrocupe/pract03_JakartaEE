@@ -1,0 +1,60 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN"
+"http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml"
+      xmlns:h="jakarta.faces.html"
+      xmlns:f="jakarta.faces.core"
+      xmlns:ui="jakarta.faces.facelets">
+<ui:composition template="/WEB-INF/templates/layout.xhtml">
+  <ui:define name="titulo">Datos del cliente</ui:define>
+  <ui:define name="contenido">
+    <p>
+      Las habitaciones quedan bloqueadas durante 10 minutos. Importe total:
+      <h:outputText id="importe" value="#{reservaBean.importe}">
+        <f:convertNumber minFractionDigits="2" />
+      </h:outputText>
+      €
+    </p>
+    <h:form id="formCliente">
+      <h:panelGrid columns="2">
+        <h:outputLabel value="Nombre: " />
+        <h:inputText id="nombre" value="#{reservaBean.nombreCliente}"
+                     required="true" requiredMessage="Debes introducir el nombre" />
+        <h:outputLabel value="Primer apellido: " />
+        <h:inputText id="apellido1" value="#{reservaBean.primerApellido}"
+                     required="true" requiredMessage="Debes introducir el primer apellido" />
+        <h:outputLabel value="Segundo apellido: " />
+        <h:inputText id="apellido2" value="#{reservaBean.segundoApellido}" />
+        <h:outputLabel value="DNI: " />
+        <h:inputText id="dni" value="#{reservaBean.dni}"
+                     required="true" requiredMessage="Debes introducir el DNI" />
+        <h:outputLabel value="Email: " />
+        <h:inputText id="email" value="#{reservaBean.email}"
+                     required="true" requiredMessage="Debes introducir el email" />
+        <h:outputLabel value="Tipo de tarjeta: " />
+        <h:selectOneMenu id="tipoTarjeta" value="#{reservaBean.tipoTarjeta}">
+          <f:selectItem itemLabel="VISA" itemValue="VISA" />
+          <f:selectItem itemLabel="MASTERCARD" itemValue="MASTERCARD" />
+          <f:selectItem itemLabel="AMERICAN_EXPRESS" itemValue="AMERICAN_EXPRESS" />
+        </h:selectOneMenu>
+        <h:outputLabel value="Número de tarjeta: " />
+        <h:inputText id="numTarjeta" value="#{reservaBean.numTarjeta}"
+                     required="true" requiredMessage="Debes introducir el número de tarjeta" />
+        <h:outputLabel value="CVC: " />
+        <h:inputText id="cvc" value="#{reservaBean.cvc}"
+                     required="true" requiredMessage="Debes introducir el CVC" />
+        <h:outputLabel value="Mes de caducidad: " />
+        <h:inputText id="mes" value="#{reservaBean.mesCaducidad}"
+                     required="true" requiredMessage="Debes introducir el mes de caducidad">
+          <f:validateLongRange minimum="1" maximum="12" />
+        </h:inputText>
+        <h:outputLabel value="Año de caducidad: " />
+        <h:inputText id="anho" value="#{reservaBean.anhoCaducidad}"
+                     required="true" requiredMessage="Debes introducir el año de caducidad" />
+      </h:panelGrid>
+      <br />
+      <h:commandButton id="enviar" value="Enviar" action="#{reservaBean.enviar}" />
+    </h:form>
+  </ui:define>
+</ui:composition>
+</html>

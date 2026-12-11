@@ -1,0 +1,30 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<project xmlns="http://maven.apache.org/POM/4.0.0"
+         xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+         xsi:schemaLocation="http://maven.apache.org/POM/4.0.0 http://maven.apache.org/xsd/maven-4.0.0.xsd">
+  <modelVersion>4.0.0</modelVersion>
+
+  <parent>
+    <groupId>es.unican.ps</groupId>
+    <artifactId>UCHoteles</artifactId>
+    <version>1.0-SNAPSHOT</version>
+  </parent>
+
+  <!--
+    Pruebas de aceptacion de la web con Selenium. NO esta en la lista de modulos del proyecto raiz
+    porque necesitan la aplicacion desplegada en Glassfish y Chrome. Se ejecutan a mano:
+    cd UCHotelesWebTest  y despues  mvn test
+  -->
+  <artifactId>UCHotelesWebTest</artifactId>
+  <packaging>jar</packaging>
+  <name>UCHotelesWebTest</name>
+
+  <dependencies>
+    <dependency>
+      <groupId>org.seleniumhq.selenium</groupId>
+      <artifactId>selenium-java</artifactId>
+      <version>4.27.0</version>
+      <scope>test</scope>
+    </dependency>
+  </dependencies>
+</project>

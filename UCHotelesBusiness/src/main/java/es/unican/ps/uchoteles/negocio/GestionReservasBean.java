@@ -122,6 +122,8 @@ public class GestionReservasBean implements IGestionReservasUsuario, IGestionRes
 						+ linea.getHabitacion().getTipo());
 			}
 			precioPorNoche += h.getPrecioPorNoche() * linea.getNumHabitaciones();
+			// La habitacion que llega del cliente es una copia: se usa la del hotel que acabamos de leer
+			linea.setHabitacion(h);
 		}
 		reserva.setHotel(hotel);
 		reserva.setImporte(precioPorNoche * numNoches(reserva.getFechaEntrada(), reserva.getFechaSalida()));
@@ -181,7 +183,6 @@ public class GestionReservasBean implements IGestionReservasUsuario, IGestionRes
 		}
 	}
 
-	/** Dos estancias se solapan si cada una empieza antes de que termine la otra (el día de salida queda libre). */
 	/** Número de noches entre dos fechas: se cuentan los días desde la entrada hasta llegar a la salida. */
 	private static int numNoches(LocalDate entrada, LocalDate salida) {
 		int noches = 0;
@@ -193,6 +194,7 @@ public class GestionReservasBean implements IGestionReservasUsuario, IGestionRes
 		return noches;
 	}
 
+	/** Dos estancias se solapan si cada una empieza antes de que termine la otra (el día de salida queda libre). */
 	private static boolean seSolapan(LocalDate entrada1, LocalDate salida1, LocalDate entrada2, LocalDate salida2) {
 		return entrada1.isBefore(salida2) && salida1.isAfter(entrada2);
 	}
