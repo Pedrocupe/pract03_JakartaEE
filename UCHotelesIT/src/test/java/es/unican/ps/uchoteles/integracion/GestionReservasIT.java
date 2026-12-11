@@ -82,51 +82,49 @@ public class GestionReservasIT {
 
 	/** Borra los datos que hubiera y carga los datos del Anexo del plan de pruebas. */
 	private static void cargaDatos() throws Exception {
-		Connection conexion = DriverManager.getConnection(URL_BD, USUARIO_BD, PASSWORD_BD);
-		Statement sentencia = conexion.createStatement();
+		try (Connection conexion = DriverManager.getConnection(URL_BD, USUARIO_BD, PASSWORD_BD);
+				Statement sentencia = conexion.createStatement()) {
 
-		sentencia.executeUpdate("SET FOREIGN_KEY_CHECKS = 0");
-		sentencia.executeUpdate("TRUNCATE TABLE LINEAS");
-		sentencia.executeUpdate("TRUNCATE TABLE RESERVAS");
-		sentencia.executeUpdate("TRUNCATE TABLE HABITACIONES");
-		sentencia.executeUpdate("TRUNCATE TABLE HOTELES");
-		sentencia.executeUpdate("TRUNCATE TABLE CLIENTES");
-		sentencia.executeUpdate("SET FOREIGN_KEY_CHECKS = 1");
+			sentencia.executeUpdate("SET FOREIGN_KEY_CHECKS = 0");
+			sentencia.executeUpdate("TRUNCATE TABLE LINEAS");
+			sentencia.executeUpdate("TRUNCATE TABLE RESERVAS");
+			sentencia.executeUpdate("TRUNCATE TABLE HABITACIONES");
+			sentencia.executeUpdate("TRUNCATE TABLE HOTELES");
+			sentencia.executeUpdate("TRUNCATE TABLE CLIENTES");
+			sentencia.executeUpdate("SET FOREIGN_KEY_CHECKS = 1");
 
-		sentencia.executeUpdate("INSERT INTO HOTELES (ID, NOMBRE, DIREC, LOCALID, CATEG) VALUES "
-				+ "(1, 'Hotel Sardinero', 'Paseo Maritimo 1', 'Santander', 'STARS_4'), "
-				+ "(2, 'Hotel Centro', 'Calle Mayor 5', 'Madrid', 'STARS_3'), "
-				+ "(3, 'Hotel Laredo Playa', 'Avenida del Mar 3', 'Laredo', 'STARS_3')");
+			sentencia.executeUpdate("INSERT INTO HOTELES (ID, NOMBRE, DIREC, LOCALID, CATEG) VALUES "
+					+ "(1, 'Hotel Sardinero', 'Paseo Maritimo 1', 'Santander', 'STARS_4'), "
+					+ "(2, 'Hotel Centro', 'Calle Mayor 5', 'Madrid', 'STARS_3'), "
+					+ "(3, 'Hotel Laredo Playa', 'Avenida del Mar 3', 'Laredo', 'STARS_3')");
 
-		sentencia.executeUpdate("INSERT INTO HABITACIONES (ID, TIPO, PRECIO, DISPONIB, Hotel_FK) VALUES "
-				+ "(1, 'INDIVIDUAL', 60, 5, 1), "
-				+ "(2, 'DOBLE', 90, 10, 1), "
-				+ "(3, 'SUITE', 200, 2, 1), "
-				+ "(4, 'DOBLE', 80, 3, 2), "
-				+ "(5, 'DOBLE', 70, 8, 3)");
+			sentencia.executeUpdate("INSERT INTO HABITACIONES (ID, TIPO, PRECIO, DISPONIB, Hotel_FK) VALUES "
+					+ "(1, 'INDIVIDUAL', 60, 5, 1), "
+					+ "(2, 'DOBLE', 90, 10, 1), "
+					+ "(3, 'SUITE', 200, 2, 1), "
+					+ "(4, 'DOBLE', 80, 3, 2), "
+					+ "(5, 'DOBLE', 70, 8, 3)");
 
-		sentencia.executeUpdate("INSERT INTO CLIENTES (DNI, NOMBRE, APE1, APE2, EMAIL) VALUES "
-				+ "('11111111H', 'Ana', 'Lopez', 'Perez', 'ana@correo.es'), "
-				+ "('22222222J', 'Luis', 'Gomez', 'Ruiz', 'luis@correo.es'), "
-				+ "('33333333P', 'Marta', 'Diaz', 'Sanz', 'marta@correo.es'), "
-				+ "('44444444A', 'Pablo', 'Mora', 'Vega', 'pablo@correo.es')");
+			sentencia.executeUpdate("INSERT INTO CLIENTES (DNI, NOMBRE, APE1, APE2, EMAIL) VALUES "
+					+ "('11111111H', 'Ana', 'Lopez', 'Perez', 'ana@correo.es'), "
+					+ "('22222222J', 'Luis', 'Gomez', 'Ruiz', 'luis@correo.es'), "
+					+ "('33333333P', 'Marta', 'Diaz', 'Sanz', 'marta@correo.es'), "
+					+ "('44444444A', 'Pablo', 'Mora', 'Vega', 'pablo@correo.es')");
 
-		sentencia.executeUpdate("INSERT INTO RESERVAS (ID, FENTRADA, FSALIDA, IMPORTE, Hotel_FK, Cliente_FK, "
-				+ "NUMTARJ, CVC, MESCAD, ANHOCAD, TIPOTARJ) VALUES "
-				+ "(1, '2027-03-20', '2027-03-22', 600, 1, '11111111H', '4111111111111111', '123', 12, 2030, 'VISA'), "
-				+ "(2, '2027-03-10', '2027-03-14', 3040, 1, '22222222J', '4111111111111111', '123', 12, 2030, 'VISA'), "
-				+ "(3, '2027-03-12', '2027-03-16', 1080, 1, '33333333P', '4111111111111111', '123', 12, 2030, 'VISA'), "
-				+ "(4, '2027-03-05', '2027-03-08', 720, 2, '44444444A', '4111111111111111', '123', 12, 2030, 'VISA')");
+			sentencia.executeUpdate("INSERT INTO RESERVAS (ID, FENTRADA, FSALIDA, IMPORTE, Hotel_FK, Cliente_FK, "
+					+ "NUMTARJ, CVC, MESCAD, ANHOCAD, TIPOTARJ) VALUES "
+					+ "(1, '2027-03-20', '2027-03-22', 600, 1, '11111111H', '4111111111111111', '123', 12, 2030, 'VISA'), "
+					+ "(2, '2027-03-10', '2027-03-14', 3040, 1, '22222222J', '4111111111111111', '123', 12, 2030, 'VISA'), "
+					+ "(3, '2027-03-12', '2027-03-16', 1080, 1, '33333333P', '4111111111111111', '123', 12, 2030, 'VISA'), "
+					+ "(4, '2027-03-05', '2027-03-08', 720, 2, '44444444A', '4111111111111111', '123', 12, 2030, 'VISA')");
 
-		sentencia.executeUpdate("INSERT INTO LINEAS (ID, NUMHAB, Habitacion_FK, Reserva_FK) VALUES "
-				+ "(1, 5, 1, 1), "
-				+ "(2, 4, 2, 2), "
-				+ "(3, 2, 3, 2), "
-				+ "(4, 3, 2, 3), "
-				+ "(5, 3, 4, 4)");
-
-		sentencia.close();
-		conexion.close();
+			sentencia.executeUpdate("INSERT INTO LINEAS (ID, NUMHAB, Habitacion_FK, Reserva_FK) VALUES "
+					+ "(1, 5, 1, 1), "
+					+ "(2, 4, 2, 2), "
+					+ "(3, 2, 3, 2), "
+					+ "(4, 3, 2, 3), "
+					+ "(5, 3, 4, 4)");
+		}
 	}
 
 	/** Habitaciones libres de un tipo (0 si el tipo no aparece en el resultado). */
