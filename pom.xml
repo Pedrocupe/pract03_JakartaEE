@@ -16,6 +16,8 @@
     <module>UCHotelesBusiness</module>
     <module>UCHotelesDAO</module>
     <module>UCHotelesEAR</module>
+    <!-- Pruebas de integracion: va despues del EAR porque despliega el .ear generado -->
+    <module>UCHotelesIT</module>
   </modules>
 
   <properties>

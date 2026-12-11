@@ -3,8 +3,7 @@ package es.unican.ps.uchoteles.daos;
 import static org.junit.jupiter.api.Assertions.assertEquals;
 import static org.junit.jupiter.api.Assertions.assertNotNull;
 import static org.junit.jupiter.api.Assertions.assertThrows;
-import static org.mockito.Mockito.mock;
-import static org.mockito.Mockito.when;
+import static org.mockito.Mockito.*;
 
 import java.time.LocalDate;
 import java.util.ArrayList;
@@ -15,7 +14,6 @@ import org.junit.jupiter.api.AfterEach;
 import org.junit.jupiter.api.BeforeAll;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
-import org.mockito.ArgumentMatchers;
 
 import es.unican.ps.uchoteles.dominio.Categoria;
 import es.unican.ps.uchoteles.dominio.DatosCliente;
@@ -33,11 +31,7 @@ import jakarta.persistence.EntityTransaction;
 import jakarta.persistence.Persistence;
 import jakarta.persistence.PersistenceException;
 
-/**
- * Prueba unitaria de DAOReservaBean.buscarPorHotel (casos D1-01 a D1-04 del plan de pruebas).
- * Se ejecuta en Java SE contra una base de datos MySQL de prueba (uchoteles_test) que se
- * rellena con los datos del Anexo del plan de pruebas.
- */
+/** Prueba unitaria de DAOReservaBean.buscarPorHotel (casos D1-01 a D1-04 del plan de pruebas). */
 public class DAOReservaBeanTest {
 
 	private static EntityManagerFactory emf;
@@ -45,7 +39,7 @@ public class DAOReservaBeanTest {
 	private EntityManager em;
 	private DAOReservaBean sut;
 
-	/** Crea las tablas (vacias) y carga los datos del Anexo: 3 hoteles y 4 reservas, en ese orden. */
+	/** Crea las tablas y carga los datos del Anexo del plan de pruebas. */
 	@BeforeAll
 	public static void cargaDatos() {
 		emf = Persistence.createEntityManagerFactory("uchotelesTestPU");
@@ -53,7 +47,6 @@ public class DAOReservaBeanTest {
 		EntityTransaction tx = carga.getTransaction();
 		tx.begin();
 
-		// Hotel 1: Hotel Sardinero
 		Hotel sardinero = new Hotel(null, "Hotel Sardinero", "Paseo Marítimo 1", "Santander", Categoria.STARS_4,
 				new ArrayList<Habitacion>());
 		Habitacion individual = new Habitacion(null, TipoHabitacion.INDIVIDUAL, 60, 5);
@@ -65,7 +58,6 @@ public class DAOReservaBeanTest {
 		carga.persist(sardinero);
 		carga.flush();
 
-		// Hotel 2: Hotel Centro
 		Hotel centro = new Hotel(null, "Hotel Centro", "Calle Mayor 5", "Madrid", Categoria.STARS_3,
 				new ArrayList<Habitacion>());
 		Habitacion dobleCentro = new Habitacion(null, TipoHabitacion.DOBLE, 80, 3);
@@ -73,7 +65,6 @@ public class DAOReservaBeanTest {
 		carga.persist(centro);
 		carga.flush();
 
-		// Hotel 3: Hotel Laredo Playa (sin reservas)
 		Hotel laredo = new Hotel(null, "Hotel Laredo Playa", "Avenida del Mar 3", "Laredo", Categoria.STARS_3,
 				new ArrayList<Habitacion>());
 		Habitacion dobleLaredo = new Habitacion(null, TipoHabitacion.DOBLE, 70, 8);
@@ -81,7 +72,6 @@ public class DAOReservaBeanTest {
 		carga.persist(laredo);
 		carga.flush();
 
-		// Clientes
 		DatosCliente cliente1 = new DatosCliente("11111111H", "Ana", "Lopez", "Perez", "ana@correo.es");
 		DatosCliente cliente2 = new DatosCliente("22222222J", "Luis", "Gomez", "Ruiz", "luis@correo.es");
 		DatosCliente cliente3 = new DatosCliente("33333333P", "Marta", "Diaz", "Sanz", "marta@correo.es");
@@ -91,26 +81,22 @@ public class DAOReservaBeanTest {
 		carga.persist(cliente3);
 		carga.persist(cliente4);
 
-		// Reserva 1: Sardinero, 2027-03-20 a 2027-03-22, INDIVIDUAL x 5
 		Reserva reserva1 = nuevaReserva(sardinero, cliente1, LocalDate.of(2027, 3, 20), LocalDate.of(2027, 3, 22), 600);
 		reserva1.getLineas().add(new ReservaTipoHabitacion(5, individual));
 		carga.persist(reserva1);
 		carga.flush();
 
-		// Reserva 2: Sardinero, 2027-03-10 a 2027-03-14, DOBLE x 4 y SUITE x 2
 		Reserva reserva2 = nuevaReserva(sardinero, cliente2, LocalDate.of(2027, 3, 10), LocalDate.of(2027, 3, 14), 3040);
 		reserva2.getLineas().add(new ReservaTipoHabitacion(4, doble));
 		reserva2.getLineas().add(new ReservaTipoHabitacion(2, suite));
 		carga.persist(reserva2);
 		carga.flush();
 
-		// Reserva 3: Sardinero, 2027-03-12 a 2027-03-16, DOBLE x 3
 		Reserva reserva3 = nuevaReserva(sardinero, cliente3, LocalDate.of(2027, 3, 12), LocalDate.of(2027, 3, 16), 1080);
 		reserva3.getLineas().add(new ReservaTipoHabitacion(3, doble));
 		carga.persist(reserva3);
 		carga.flush();
 
-		// Reserva 4: Centro, 2027-03-05 a 2027-03-08, DOBLE x 3
 		Reserva reserva4 = nuevaReserva(centro, cliente4, LocalDate.of(2027, 3, 5), LocalDate.of(2027, 3, 8), 720);
 		reserva4.getLineas().add(new ReservaTipoHabitacion(3, dobleCentro));
 		carga.persist(reserva4);
@@ -186,7 +172,7 @@ public class DAOReservaBeanTest {
 	public void testBuscarPorHotelBaseDeDatosNoAccesible() {
 		Hotel hotel = em.find(Hotel.class, 1L);
 		EntityManager emFalso = mock(EntityManager.class);
-		when(emFalso.createQuery(ArgumentMatchers.anyString())).thenThrow(new PersistenceException());
+		when(emFalso.createQuery(any(String.class))).thenThrow(new PersistenceException());
 		sut.setEntityManager(emFalso);
 
 		assertThrows(ErrorAccesoDatosException.class, () -> sut.buscarPorHotel(hotel));

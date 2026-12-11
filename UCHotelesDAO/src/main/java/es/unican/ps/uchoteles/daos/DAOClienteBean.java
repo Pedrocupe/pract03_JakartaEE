@@ -13,7 +13,6 @@ public class DAOClienteBean implements DAOCliente {
 
 	private EntityManager em;
 
-	/** El contenedor inyecta el EntityManager. En las pruebas unitarias se le pasa un mock. */
 	@PersistenceContext(unitName = "uchotelesPU")
 	public void setEntityManager(EntityManager em) {
 		this.em = em;
