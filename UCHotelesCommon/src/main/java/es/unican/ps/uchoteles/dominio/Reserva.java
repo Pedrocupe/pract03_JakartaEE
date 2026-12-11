@@ -4,18 +4,46 @@ import java.io.Serializable;
 import java.time.LocalDate;
 import java.util.List;
 
+import jakarta.persistence.CascadeType;
+import jakarta.persistence.Column;
+import jakarta.persistence.Embedded;
+import jakarta.persistence.Entity;
+import jakarta.persistence.FetchType;
+import jakarta.persistence.GeneratedValue;
+import jakarta.persistence.GenerationType;
+import jakarta.persistence.Id;
+import jakarta.persistence.JoinColumn;
+import jakarta.persistence.ManyToOne;
+import jakarta.persistence.OneToMany;
+import jakarta.persistence.Table;
+
 /** Reserva de habitaciones. El importe se almacena (no se deriva) porque el precio de las habitaciones puede cambiar. */
+@Entity
+@Table(name = "RESERVAS")
 public class Reserva implements Serializable {
 
 	private static final long serialVersionUID = 1L;
 
+	@Id
+	@GeneratedValue(strategy = GenerationType.IDENTITY)
+	@Column(name = "ID")
 	private Long id;
+	@Column(name = "FENTRADA")
 	private LocalDate fechaEntrada;
+	@Column(name = "FSALIDA")
 	private LocalDate fechaSalida;
+	@Column(name = "IMPORTE")
 	private double importe;
+	@ManyToOne
+	@JoinColumn(name = "Hotel_FK")
 	private Hotel hotel;
+	@OneToMany(cascade = CascadeType.ALL, fetch = FetchType.EAGER)
+	@JoinColumn(name = "Reserva_FK")
 	private List<ReservaTipoHabitacion> lineas;
+	@ManyToOne
+	@JoinColumn(name = "Cliente_FK")
 	private DatosCliente cliente;
+	@Embedded
 	private DatosPago datosPago;
 
 	public Reserva() {

@@ -2,14 +2,32 @@ package es.unican.ps.uchoteles.dominio;
 
 import java.io.Serializable;
 
+import jakarta.persistence.Column;
+import jakarta.persistence.Entity;
+import jakarta.persistence.EnumType;
+import jakarta.persistence.Enumerated;
+import jakarta.persistence.GeneratedValue;
+import jakarta.persistence.GenerationType;
+import jakarta.persistence.Id;
+import jakarta.persistence.Table;
+
 /** Tipo de habitación de un hotel con su precio por noche y número de habitaciones de ese tipo. */
+@Entity
+@Table(name = "HABITACIONES")
 public class Habitacion implements Serializable {
 
 	private static final long serialVersionUID = 1L;
 
+	@Id
+	@GeneratedValue(strategy = GenerationType.IDENTITY)
+	@Column(name = "ID")
 	private Long id;
+	@Enumerated(EnumType.STRING)
+	@Column(name = "TIPO")
 	private TipoHabitacion tipo;
+	@Column(name = "PRECIO")
 	private double precioPorNoche;
+	@Column(name = "DISPONIB")
 	private int disponibles;
 
 	public Habitacion() {

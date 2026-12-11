@@ -2,15 +2,28 @@ package es.unican.ps.uchoteles.dominio;
 
 import java.io.Serializable;
 
+import jakarta.persistence.Column;
+import jakarta.persistence.Entity;
+import jakarta.persistence.Id;
+import jakarta.persistence.Table;
+
 /** Cliente que realiza reservas. Se identifica por su dni. */
+@Entity
+@Table(name = "CLIENTES")
 public class DatosCliente implements Serializable {
 
 	private static final long serialVersionUID = 1L;
 
+	@Id
+	@Column(name = "DNI")
 	private String dni;
+	@Column(name = "NOMBRE")
 	private String nombre;
+	@Column(name = "APE1")
 	private String primerApellido;
+	@Column(name = "APE2")
 	private String segundoApellido;
+	@Column(name = "EMAIL")
 	private String email;
 
 	public DatosCliente() {

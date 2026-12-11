@@ -2,15 +2,27 @@ package es.unican.ps.uchoteles.dominio;
 
 import java.io.Serializable;
 
+import jakarta.persistence.Column;
+import jakarta.persistence.Embeddable;
+import jakarta.persistence.EnumType;
+import jakarta.persistence.Enumerated;
+
 /** Datos de la tarjeta con la que se paga una reserva. Forman parte de la reserva (composición). */
+@Embeddable
 public class DatosPago implements Serializable {
 
 	private static final long serialVersionUID = 1L;
 
+	@Column(name = "NUMTARJ")
 	private String numTarjeta;
+	@Column(name = "CVC")
 	private String cvc;
+	@Column(name = "MESCAD")
 	private int mesCaducidad;
+	@Column(name = "ANHOCAD")
 	private int anhoCaducidad;
+	@Enumerated(EnumType.STRING)
+	@Column(name = "TIPOTARJ")
 	private TipoTarjeta tipo;
 
 	public DatosPago() {
