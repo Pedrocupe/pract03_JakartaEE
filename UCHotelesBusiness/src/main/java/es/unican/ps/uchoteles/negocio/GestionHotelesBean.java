@@ -17,10 +17,10 @@ import jakarta.ejb.Stateless;
 @Stateless
 public class GestionHotelesBean implements IGestionBusquedaUsuario, IGestionHotelesGerente {
 
+	@EJB
 	private DAOHotel daoHotel;
 
-	/** El contenedor inyecta el DAO. En las pruebas unitarias se le pasa un mock. */
-	@EJB
+	/** En las pruebas unitarias se le pasa un mock. */
 	public void setDaoHotel(DAOHotel daoHotel) {
 		this.daoHotel = daoHotel;
 	}
