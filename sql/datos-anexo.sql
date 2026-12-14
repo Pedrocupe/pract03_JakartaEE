@@ -1,6 +1,8 @@
 -- Datos de prueba del Anexo del plan de pruebas, para la base de datos de la aplicacion (uchoteles).
 -- Se ejecuta en MySQL Workbench despues de desplegar el EAR (que crea las tablas).
 -- Se puede volver a ejecutar cuando se quiera: borra los datos y los carga de nuevo.
+-- IMPORTANTE: despues de ejecutarlo hay que redesplegar la aplicacion (mvn glassfish:redeploy en
+-- UCHotelesEAR), porque Glassfish guarda en memoria los datos que ya habia leido.
 
 USE uchoteles;
 

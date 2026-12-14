@@ -5,7 +5,6 @@ import es.unican.ps.uchoteles.excepciones.ErrorAccesoDatosException;
 import jakarta.ejb.Stateless;
 import jakarta.persistence.EntityManager;
 import jakarta.persistence.PersistenceContext;
-import jakarta.persistence.PersistenceException;
 
 /** Implementacion de DAOCliente con JPA. */
 @Stateless
@@ -23,7 +22,7 @@ public class DAOClienteBean implements DAOCliente {
 		try {
 			em.persist(cliente);
 			return cliente;
-		} catch (PersistenceException e) {
+		} catch (RuntimeException e) {
 			throw new ErrorAccesoDatosException(e);
 		}
 	}
@@ -32,7 +31,7 @@ public class DAOClienteBean implements DAOCliente {
 	public DatosCliente buscarPorDni(String dni) throws ErrorAccesoDatosException {
 		try {
 			return em.find(DatosCliente.class, dni);
-		} catch (PersistenceException e) {
+		} catch (RuntimeException e) {
 			throw new ErrorAccesoDatosException(e);
 		}
 	}
@@ -41,7 +40,7 @@ public class DAOClienteBean implements DAOCliente {
 	public DatosCliente actualizar(DatosCliente cliente) throws ErrorAccesoDatosException {
 		try {
 			return em.merge(cliente);
-		} catch (PersistenceException e) {
+		} catch (RuntimeException e) {
 			throw new ErrorAccesoDatosException(e);
 		}
 	}
@@ -55,7 +54,7 @@ public class DAOClienteBean implements DAOCliente {
 			}
 			em.remove(existente);
 			return true;
-		} catch (PersistenceException e) {
+		} catch (RuntimeException e) {
 			throw new ErrorAccesoDatosException(e);
 		}
 	}

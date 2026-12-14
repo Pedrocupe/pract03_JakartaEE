@@ -7,7 +7,6 @@ import es.unican.ps.uchoteles.excepciones.ErrorAccesoDatosException;
 import jakarta.ejb.Stateless;
 import jakarta.persistence.EntityManager;
 import jakarta.persistence.PersistenceContext;
-import jakarta.persistence.PersistenceException;
 import jakarta.persistence.NoResultException;
 import jakarta.persistence.Query;
 
@@ -27,7 +26,7 @@ public class DAOHotelBean implements DAOHotel {
 		try {
 			em.persist(hotel);
 			return hotel;
-		} catch (PersistenceException e) {
+		} catch (RuntimeException e) {
 			throw new ErrorAccesoDatosException(e);
 		}
 	}
@@ -36,7 +35,7 @@ public class DAOHotelBean implements DAOHotel {
 	public Hotel buscarPorId(Long id) throws ErrorAccesoDatosException {
 		try {
 			return em.find(Hotel.class, id);
-		} catch (PersistenceException e) {
+		} catch (RuntimeException e) {
 			throw new ErrorAccesoDatosException(e);
 		}
 	}
@@ -49,7 +48,7 @@ public class DAOHotelBean implements DAOHotel {
 			return (Hotel) consulta.getSingleResult();
 		} catch (NoResultException e) {
 			return null;
-		} catch (PersistenceException e) {
+		} catch (RuntimeException e) {
 			throw new ErrorAccesoDatosException(e);
 		}
 	}
@@ -61,7 +60,7 @@ public class DAOHotelBean implements DAOHotel {
 			consulta.setParameter("localidad", localidad);
 			List<Hotel> hoteles = consulta.getResultList();
 			return hoteles;
-		} catch (PersistenceException e) {
+		} catch (RuntimeException e) {
 			throw new ErrorAccesoDatosException(e);
 		}
 	}
@@ -70,7 +69,7 @@ public class DAOHotelBean implements DAOHotel {
 	public Hotel actualizar(Hotel hotel) throws ErrorAccesoDatosException {
 		try {
 			return em.merge(hotel);
-		} catch (PersistenceException e) {
+		} catch (RuntimeException e) {
 			throw new ErrorAccesoDatosException(e);
 		}
 	}
@@ -84,7 +83,7 @@ public class DAOHotelBean implements DAOHotel {
 			}
 			em.remove(existente);
 			return true;
-		} catch (PersistenceException e) {
+		} catch (RuntimeException e) {
 			throw new ErrorAccesoDatosException(e);
 		}
 	}

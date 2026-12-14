@@ -8,7 +8,6 @@ import es.unican.ps.uchoteles.excepciones.ErrorAccesoDatosException;
 import jakarta.ejb.Stateless;
 import jakarta.persistence.EntityManager;
 import jakarta.persistence.PersistenceContext;
-import jakarta.persistence.PersistenceException;
 import jakarta.persistence.Query;
 
 /** Implementacion de DAOReserva con JPA. */
@@ -27,7 +26,7 @@ public class DAOReservaBean implements DAOReserva {
 		try {
 			em.persist(reserva);
 			return reserva;
-		} catch (PersistenceException e) {
+		} catch (RuntimeException e) {
 			throw new ErrorAccesoDatosException(e);
 		}
 	}
@@ -36,7 +35,7 @@ public class DAOReservaBean implements DAOReserva {
 	public Reserva buscarPorId(Long id) throws ErrorAccesoDatosException {
 		try {
 			return em.find(Reserva.class, id);
-		} catch (PersistenceException e) {
+		} catch (RuntimeException e) {
 			throw new ErrorAccesoDatosException(e);
 		}
 	}
@@ -45,7 +44,7 @@ public class DAOReservaBean implements DAOReserva {
 	public Reserva actualizar(Reserva reserva) throws ErrorAccesoDatosException {
 		try {
 			return em.merge(reserva);
-		} catch (PersistenceException e) {
+		} catch (RuntimeException e) {
 			throw new ErrorAccesoDatosException(e);
 		}
 	}
@@ -59,7 +58,7 @@ public class DAOReservaBean implements DAOReserva {
 			}
 			em.remove(existente);
 			return true;
-		} catch (PersistenceException e) {
+		} catch (RuntimeException e) {
 			throw new ErrorAccesoDatosException(e);
 		}
 	}
@@ -71,7 +70,7 @@ public class DAOReservaBean implements DAOReserva {
 			consulta.setParameter("hotel", hotel);
 			List<Reserva> reservas = consulta.getResultList();
 			return reservas;
-		} catch (PersistenceException e) {
+		} catch (RuntimeException e) {
 			throw new ErrorAccesoDatosException(e);
 		}
 	}
