@@ -10,20 +10,17 @@
     <version>1.0-SNAPSHOT</version>
   </parent>
 
-  <!-- Modulo para las pruebas de integracion negocio - DAO: solo contiene tests -->
   <artifactId>UCHotelesIT</artifactId>
   <packaging>jar</packaging>
   <name>UCHotelesIT</name>
 
   <dependencies>
-    <!-- Interfaces, dominio y excepciones que usa el test -->
     <dependency>
       <groupId>es.unican.ps</groupId>
       <artifactId>UCHotelesCommon</artifactId>
       <version>${project.version}</version>
     </dependency>
 
-    <!-- Servidor Glassfish embebido, para desplegar el EAR dentro del propio test -->
     <dependency>
       <groupId>org.glassfish.main.extras</groupId>
       <artifactId>glassfish-embedded-all</artifactId>
@@ -31,7 +28,6 @@
       <scope>test</scope>
     </dependency>
 
-    <!-- Driver de MySQL -->
     <dependency>
       <groupId>mysql</groupId>
       <artifactId>mysql-connector-java</artifactId>
@@ -42,7 +38,6 @@
 
   <build>
     <plugins>
-      <!-- Las pruebas de integracion (*IT.java) se lanzan en la fase verify -->
       <plugin>
         <groupId>org.apache.maven.plugins</groupId>
         <artifactId>maven-failsafe-plugin</artifactId>

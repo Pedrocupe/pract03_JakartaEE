@@ -77,8 +77,6 @@ public class ReservaBean implements Serializable {
 	public ReservaBean() {
 	}
 
-	// ---------- Metodos de accion ----------
-
 	public String buscarPorNombre() {
 		hoteles = new ArrayList<Hotel>();
 		try {
@@ -220,7 +218,7 @@ public class ReservaBean implements Serializable {
 				new FacesMessage(FacesMessage.SEVERITY_ERROR, texto, texto));
 	}
 
-	// ---------- Getters y setters (los usan los Facelets) ----------
+	// Getters y setters
 
 	public String getNombre() {
 		return nombre;

@@ -64,8 +64,6 @@ public class GestionReservasBean implements IGestionReservasUsuario, IGestionRes
 		this.daoCliente = daoCliente;
 	}
 
-	// ---------- IGestionReservasUsuario ----------
-
 	@Override
 	public Map<Habitacion, Integer> consultarDisponibilidad(Long idHotel, LocalDate entrada, LocalDate salida)
 			throws FechasInvalidasException, ErrorAccesoDatosException {
@@ -166,8 +164,6 @@ public class GestionReservasBean implements IGestionReservasUsuario, IGestionRes
 		}
 		daoReserva.eliminar(reserva);
 	}
-
-	// ---------- IGestionReservasGerente ----------
 
 	@Override
 	@RolesAllowed("GERENTE")

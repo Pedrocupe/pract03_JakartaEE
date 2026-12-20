@@ -10,13 +10,11 @@
     <version>1.0-SNAPSHOT</version>
   </parent>
 
-  <!-- Modulo EAR: empaqueta Common, Business, DAO y Web en un unico fichero desplegable en Glassfish -->
   <artifactId>UCHotelesEAR</artifactId>
   <packaging>ear</packaging>
   <name>UCHotelesEAR</name>
 
   <dependencies>
-    <!-- Dependencias de todos los modulos que se empaquetan en el EAR -->
     <dependency>
       <groupId>es.unican.ps</groupId>
       <artifactId>UCHotelesCommon</artifactId>
@@ -42,7 +40,6 @@
 
   <build>
     <plugins>
-      <!-- Empaquetado del EAR -->
       <plugin>
         <groupId>org.apache.maven.plugins</groupId>
         <artifactId>maven-ear-plugin</artifactId>
@@ -50,38 +47,32 @@
         <configuration>
           <generateApplicationXml>false</generateApplicationXml>
           <modules>
-            <!-- Libreria (dominio, interfaces, excepciones): va en la carpeta lib del EAR -->
             <jarModule>
               <groupId>es.unican.ps</groupId>
               <artifactId>UCHotelesCommon</artifactId>
               <bundleDir>lib</bundleDir>
             </jarModule>
-            <!-- Modulo con los Enterprise Beans: va en la raiz del EAR -->
             <jarModule>
               <groupId>es.unican.ps</groupId>
               <artifactId>UCHotelesBusiness</artifactId>
               <bundleDir>/</bundleDir>
             </jarModule>
-            <!-- Modulo con los DAO (tambien Enterprise Beans): va en la raiz del EAR -->
             <jarModule>
               <groupId>es.unican.ps</groupId>
               <artifactId>UCHotelesDAO</artifactId>
               <bundleDir>/</bundleDir>
             </jarModule>
-            <!-- Modulo web (paginas JSF): se accede en http://localhost:8080/uchoteles -->
             <webModule>
               <groupId>es.unican.ps</groupId>
               <artifactId>UCHotelesWeb</artifactId>
               <contextRoot>/uchoteles</contextRoot>
               <bundleDir>/</bundleDir>
-              <!-- Sin application.xml, Glassfish usa el nombre del archivo como ruta de la web: /uchoteles -->
               <bundleFileName>uchoteles.war</bundleFileName>
             </webModule>
           </modules>
         </configuration>
       </plugin>
 
-      <!-- Despliegue en Glassfish desde Maven: mvn glassfish:deploy / glassfish:undeploy -->
       <plugin>
         <groupId>org.glassfish.maven.plugin</groupId>
         <artifactId>maven-glassfish-plugin</artifactId>

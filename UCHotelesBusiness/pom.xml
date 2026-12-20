@@ -11,12 +11,10 @@
   </parent>
 
   <artifactId>UCHotelesBusiness</artifactId>
-  <!-- Un modulo con Enterprise Beans se empaqueta como jar -->
   <packaging>jar</packaging>
   <name>UCHotelesBusiness</name>
 
   <dependencies>
-    <!-- Dominio, interfaces y excepciones -->
     <dependency>
       <groupId>es.unican.ps</groupId>
       <artifactId>UCHotelesCommon</artifactId>

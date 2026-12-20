@@ -28,7 +28,7 @@ public class GestionHotelesBean implements IGestionBusquedaUsuario, IGestionHote
 		this.daoHotel = daoHotel;
 	}
 
-	// ---------- IGestionBusquedaUsuario ----------
+	// IGestionBusquedaUsuario 
 
 	@Override
 	public Hotel buscarHotelPorNombre(String nombre) throws ErrorAccesoDatosException {
@@ -40,7 +40,7 @@ public class GestionHotelesBean implements IGestionBusquedaUsuario, IGestionHote
 		return daoHotel.buscarPorLocalidad(localidad);
 	}
 
-	// ---------- IGestionHotelesGerente ----------
+	// IGestionHotelesGerente
 
 	@Override
 	@RolesAllowed("GERENTE")

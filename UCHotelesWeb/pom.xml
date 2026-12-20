@@ -10,13 +10,11 @@
     <version>1.0-SNAPSHOT</version>
   </parent>
 
-  <!-- Modulo web: paginas JSF y backing beans. Se empaqueta como WAR dentro del EAR -->
   <artifactId>UCHotelesWeb</artifactId>
   <packaging>war</packaging>
   <name>UCHotelesWeb</name>
 
   <dependencies>
-    <!-- Interfaces de negocio y dominio. Va en la carpeta lib del EAR, por eso scope provided -->
     <dependency>
       <groupId>es.unican.ps</groupId>
       <artifactId>UCHotelesCommon</artifactId>

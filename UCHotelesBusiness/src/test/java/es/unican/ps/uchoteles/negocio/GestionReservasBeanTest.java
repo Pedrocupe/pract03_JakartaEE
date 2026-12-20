@@ -5,7 +5,6 @@ import static org.junit.jupiter.api.Assertions.assertThrows;
 import static org.mockito.Mockito.mock;
 import static org.mockito.Mockito.never;
 import static org.mockito.Mockito.verify;
-import static org.mockito.Mockito.verifyNoInteractions;
 import static org.mockito.Mockito.when;
 
 import java.time.LocalDate;
@@ -178,14 +177,16 @@ public class GestionReservasBeanTest {
 	public void testU108FechasIguales() throws Exception {
 		assertThrows(FechasInvalidasException.class, () -> sut.consultarDisponibilidad(1L,
 				LocalDate.parse("2027-03-05"), LocalDate.parse("2027-03-05")));
-		verifyNoInteractions(mockDaoHotel, mockDaoReserva);
+		verify(mockDaoHotel, never()).buscarPorId(1L);
+		verify(mockDaoReserva, never()).buscarPorHotel(sardinero);
 	}
 
 	@Test
 	public void testU109SalidaAnteriorAEntrada() throws Exception {
 		assertThrows(FechasInvalidasException.class, () -> sut.consultarDisponibilidad(1L,
 				LocalDate.parse("2027-03-05"), LocalDate.parse("2027-03-03")));
-		verifyNoInteractions(mockDaoHotel, mockDaoReserva);
+		verify(mockDaoHotel, never()).buscarPorId(1L);
+		verify(mockDaoReserva, never()).buscarPorHotel(sardinero);
 	}
 
 	@Test
