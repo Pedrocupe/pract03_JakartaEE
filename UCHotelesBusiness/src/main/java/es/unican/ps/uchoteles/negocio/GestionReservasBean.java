@@ -21,6 +21,8 @@ import es.unican.ps.uchoteles.excepciones.FechasInvalidasException;
 import es.unican.ps.uchoteles.excepciones.HabitacionNoDisponibleException;
 import es.unican.ps.uchoteles.excepciones.LimiteCancelacionException;
 import es.unican.ps.uchoteles.excepciones.ReservaNoAccesibleException;
+import jakarta.annotation.security.DeclareRoles;
+import jakarta.annotation.security.RolesAllowed;
 import jakarta.ejb.EJB;
 import jakarta.ejb.Singleton;
 
@@ -33,6 +35,7 @@ import jakarta.ejb.Singleton;
  * lista compartida es segura frente a accesos concurrentes.
  */
 @Singleton
+@DeclareRoles("GERENTE")
 public class GestionReservasBean implements IGestionReservasUsuario, IGestionReservasGerente {
 
 	/** Tiempo que se mantienen bloqueadas las habitaciones (especificación, caso de uso Reservar, paso 7). */
@@ -167,6 +170,7 @@ public class GestionReservasBean implements IGestionReservasUsuario, IGestionRes
 	// ---------- IGestionReservasGerente ----------
 
 	@Override
+	@RolesAllowed("GERENTE")
 	public List<Reserva> consultarReservasHotel(Long idHotel) throws ErrorAccesoDatosException {
 		Hotel hotel = daoHotel.buscarPorId(idHotel);
 		if (hotel == null) {

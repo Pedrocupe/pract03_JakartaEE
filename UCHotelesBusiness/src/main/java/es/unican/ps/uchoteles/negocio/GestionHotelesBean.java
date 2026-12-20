@@ -7,6 +7,8 @@ import es.unican.ps.uchoteles.dominio.Habitacion;
 import es.unican.ps.uchoteles.dominio.Hotel;
 import es.unican.ps.uchoteles.dominio.TipoHabitacion;
 import es.unican.ps.uchoteles.excepciones.ErrorAccesoDatosException;
+import jakarta.annotation.security.DeclareRoles;
+import jakarta.annotation.security.RolesAllowed;
 import jakarta.ejb.EJB;
 import jakarta.ejb.Stateless;
 
@@ -15,6 +17,7 @@ import jakarta.ejb.Stateless;
  * IGestionHotelesGerente (vista de gerente). No guarda estado entre llamadas, por eso es Stateless.
  */
 @Stateless
+@DeclareRoles("GERENTE")
 public class GestionHotelesBean implements IGestionBusquedaUsuario, IGestionHotelesGerente {
 
 	@EJB
@@ -40,11 +43,13 @@ public class GestionHotelesBean implements IGestionBusquedaUsuario, IGestionHote
 	// ---------- IGestionHotelesGerente ----------
 
 	@Override
+	@RolesAllowed("GERENTE")
 	public Hotel consultarHotel(String nombre) throws ErrorAccesoDatosException {
 		return daoHotel.buscarPorNombre(nombre);
 	}
 
 	@Override
+	@RolesAllowed("GERENTE")
 	public void modificarHabitacion(Long idHotel, TipoHabitacion tipo, double precio, int disponibles)
 			throws ErrorAccesoDatosException {
 		Hotel hotel = hotelExistente(idHotel);
@@ -63,6 +68,7 @@ public class GestionHotelesBean implements IGestionBusquedaUsuario, IGestionHote
 	}
 
 	@Override
+	@RolesAllowed("GERENTE")
 	public void anadirTipoHabitacion(Long idHotel, Habitacion habitacion) throws ErrorAccesoDatosException {
 		Hotel hotel = hotelExistente(idHotel);
 		hotel.getHabitaciones().add(habitacion);
@@ -70,6 +76,7 @@ public class GestionHotelesBean implements IGestionBusquedaUsuario, IGestionHote
 	}
 
 	@Override
+	@RolesAllowed("GERENTE")
 	public void eliminarTipoHabitacion(Long idHotel, TipoHabitacion tipo) throws ErrorAccesoDatosException {
 		Hotel hotel = hotelExistente(idHotel);
 		Habitacion aEliminar = null;
