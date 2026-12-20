@@ -27,12 +27,8 @@ import jakarta.ejb.EJB;
 import jakarta.ejb.Singleton;
 
 /**
- * Componente "Gestión de Reservas": ofrece IGestionReservasUsuario e IGestionReservasGerente.
- *
- * Es Singleton (una única instancia para toda la aplicación) porque debe recordar, para todos los
- * usuarios a la vez, las habitaciones que están bloqueadas durante 10 minutos mientras un cliente
- * rellena sus datos. Por defecto el contenedor serializa las llamadas a un Singleton, así que esa
- * lista compartida es segura frente a accesos concurrentes.
+ * Componente de gestión de reservas. Es Singleton porque guarda en memoria las
+ * habitaciones bloqueadas durante 10 minutos, y ese bloqueo debe ser común a todos los usuarios.
  */
 @Singleton
 @DeclareRoles("GERENTE")
@@ -63,6 +59,8 @@ public class GestionReservasBean implements IGestionReservasUsuario, IGestionRes
 	public void setDaoCliente(DAOCliente daoCliente) {
 		this.daoCliente = daoCliente;
 	}
+
+	// IGestionReservasUsuario
 
 	@Override
 	public Map<Habitacion, Integer> consultarDisponibilidad(Long idHotel, LocalDate entrada, LocalDate salida)
@@ -164,6 +162,8 @@ public class GestionReservasBean implements IGestionReservasUsuario, IGestionRes
 		}
 		daoReserva.eliminar(reserva);
 	}
+
+	// IGestionReservasGerente
 
 	@Override
 	@RolesAllowed("GERENTE")
